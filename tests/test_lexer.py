@@ -62,6 +62,13 @@ def test_string_may_contain_em_dash_and_opening_quote():
     assert tokenize("“x — “y”")[0].literal == "x — “y"
 
 
+def test_error_after_comment_reports_the_correct_line():
+    with pytest.raises(LexicalError) as info:
+        tokenize("— a comment\n@")
+    assert info.value.line == 2
+    assert info.value.message == "unexpected character '@'"
+
+
 @pytest.mark.parametrize(
     ("source", "line", "message"),
     [
