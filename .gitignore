@@ -3,5 +3,5 @@
 .pytest_cache/
 __pycache__/
 .out
-uv.lock
 node_modules/
+logs/
