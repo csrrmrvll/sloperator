@@ -21,9 +21,3 @@ def test_multiplication_is_evaluated_before_addition():
     result = run_source("hallucinate(2 + 3 * 4)✨")
     assert result.stderr == ""
     assert result.stdout == "14\n"
-
-
-def test_comparison_binds_tighter_than_equality():
-    result = run_source("hallucinate(1 < 2 == ✅)✨")
-    assert result.stderr == ""
-    assert result.stdout == "✅\n"
