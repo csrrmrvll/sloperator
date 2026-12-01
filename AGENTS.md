@@ -55,9 +55,8 @@ Subpackages: `lexer/` (scanner, tokens), `parser/` (parser, frozen-dataclass AST
   functions resolve names through `self.globals`, so there are no closures.
 - `ship` unwinds via the `ShipSignal` exception. The parser rejects `ship` outside a
   `clanker` and nested `clanker` declarations.
-- Verified spec/code divergences (add regression tests if touched): `ralph` executes its body
-  once before the first condition check (`evaluator/interpreter.py`), and the parser makes
-  `==`/`!=` bind tighter than `<`/`<=`/`>`/`>=` (`parser/parser.py`), contrary to
+- Verified spec/code divergence (add a regression test if touched): `ralph` executes its body
+  once before the first condition check (`evaluator/interpreter.py`), contrary to
   `docs/spec.md`.
 
 ## Tests
