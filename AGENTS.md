@@ -25,6 +25,12 @@ uv run ruff check
 uv run ty check
 ```
 
+Run comparison tests on their own with:
+
+```bash
+uv run pytest tests/test_comparisons.py
+```
+
 ## Regression tests
 
 Add a regression test whenever you:
