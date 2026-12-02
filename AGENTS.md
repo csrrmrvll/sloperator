@@ -16,6 +16,12 @@ Sloperator is a Python 3.13+ tree-walking interpreter for SlopLang.
 
 ## Validation
 
+After any code changes, run the formatter from the project root:
+
+```bash
+uv run ruff format
+```
+
 Run all four from the project root before finishing:
 
 ```bash
