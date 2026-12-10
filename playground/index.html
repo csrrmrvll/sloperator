@@ -5,12 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>SlopLang Playground</title>
     <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
       body {
         font-family: system-ui, sans-serif;
         margin: 0;
-        padding: 1.5rem;
+        padding: clamp(1rem, 3vw, 1.5rem);
         background: #f6f6f4;
         color: #222;
+      }
+      main {
+        max-width: 72rem;
+        margin: 0 auto;
       }
       h1 {
         font-size: 1.25rem;
@@ -18,10 +27,17 @@
       }
       .toolbar {
         display: flex;
-        gap: 0.5rem;
-        align-items: center;
-        margin-bottom: 0.5rem;
         flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 1rem;
+        margin-bottom: 0.5rem;
+      }
+      .controls,
+      .inserts {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
       }
       .toolbar span {
         color: #666;
@@ -48,7 +64,8 @@
       textarea,
       pre {
         width: 100%;
-        box-sizing: border-box;
+        max-width: 100%;
+        margin: 0;
         font:
           15px/1.45 ui-monospace,
           Menlo,
@@ -56,22 +73,22 @@
           monospace;
       }
       textarea {
-        height: 22rem;
+        height: clamp(9rem, 40vh, 22rem);
         padding: 0.75rem;
         border: 1px solid #bbb;
         border-radius: 6px;
         resize: vertical;
       }
       pre {
-        min-width: 800px;
         min-height: 6rem;
-        margin: 0.75rem 0 0;
+        margin-top: 0.75rem;
         padding: 0.75rem;
         border-radius: 6px;
         background: #1e1e1e;
         color: #e6e6e6;
         white-space: pre-wrap;
         overflow-wrap: anywhere;
+        overflow-x: auto;
       }
       pre .err {
         color: #ff8a80;
@@ -79,20 +96,23 @@
     </style>
   </head>
   <body>
-    <h1>SlopLang Playground</h1>
-    <div class="toolbar">
-      <button id="run">Run</button>
-      <span>Ctrl/Cmd + Enter</span>
-      <span>·</span>
-      <span>insert:</span>
-      <button class="insert" data-text="✨">✨</button>
-      <button class="insert" data-text="“”">“ ”</button>
-      <button class="insert" data-text="— ">—</button>
-      <button class="insert" data-text="✅">✅</button>
-      <button class="insert" data-text="❌">❌</button>
-    </div>
-    <textarea id="source" spellcheck="false">
-— Comments start with an em dash. Statements end with sparkles.
+    <main>
+      <h1>SlopLang Playground</h1>
+      <div class="toolbar">
+        <div class="controls">
+          <button id="run">Run</button>
+          <span>Ctrl/Cmd + Enter</span>
+        </div>
+        <div class="inserts">
+          <span>insert:</span>
+          <button class="insert" data-text="✨">✨</button>
+          <button class="insert" data-text="“”">“ ”</button>
+          <button class="insert" data-text="— ">—</button>
+          <button class="insert" data-text="✅">✅</button>
+          <button class="insert" data-text="❌">❌</button>
+        </div>
+      </div>
+      <textarea id="source" spellcheck="false">— Comments start with an em dash. Statements end with sparkles.
 clanker describe(count) {
     vibe count > 1 {
         ship “big slop”✨
@@ -109,7 +129,8 @@ ralph count < MAX {
     count = count + 1✨
 }
 </textarea>
-    <pre id="output">Press Run.</pre>
+      <pre id="output">Press Run.</pre>
+    </main>
     <script>
       const source = document.getElementById("source");
       const output = document.getElementById("output");
@@ -123,11 +144,10 @@ ralph count < MAX {
             body: JSON.stringify({ source: source.value }),
           });
           const result = await response.json();
-          if (result.stderr) {
-            output.textContent = "";
-            return;
+          output.textContent = "";
+          if (result.stdout) {
+            output.appendChild(document.createTextNode(result.stdout));
           }
-          output.textContent = result.stdout;
           if (result.stderr) {
             const err = document.createElement("span");
             err.className = "err";
