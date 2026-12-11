@@ -39,6 +39,18 @@
           "--browser",
           "chromium",
         ],
+        "disabled": true,
+      },
+      "chrome-devtools": {
+        "type": "local",
+        "command": [
+          "bunx",
+          "--bun",
+          "chrome-devtools-mcp@latest",
+          "--isolated",
+          "--executablePath",
+          "/home/csr/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome",
+        ],
       },
     }
   },
